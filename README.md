@@ -1,113 +1,98 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# QuickMart
 
-# Getting Started
+A React Native TypeScript grocery shopping application powered by Redux Toolkit, React Navigation, and an Axios mock API layer with paginated catalog support.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **Home Screen**: Delivery address header, quick search jump, promotional banner, 10-category browser, and featured grocery items with instant cart actions.
+- **Product Listing Screen**: Full 200-product catalog across 10 categories with debounced search, category chips, organic-only filter, sorting (featured, price low/high, top rated), pull-to-refresh, and infinite scroll pagination.
+- **Product Details Screen**: Product hero visual, discount and organic badges, stock status, description, nutrition facts, related category products, and quantity selector.
+- **Cart Screen**: Quantity steppers, free-delivery progress bar ($35 threshold), promo code validation (`FRESH10`, `SAVE15`, `QUICK20`), itemized cost breakdown, and mock checkout flow.
+- **User Profile Screen**: Inline profile editor with validation, saved delivery addresses, shopping preference toggles, loyalty points, and live order history.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **React Native** `0.89.0` & **React** `19.3.0`
+- **TypeScript** `^6.0.3`
+- **Redux Toolkit** (`@reduxjs/toolkit`, `react-redux`)
+- **React Navigation** (`@react-navigation/native`, `@react-navigation/native-stack`, `@react-navigation/bottom-tabs`)
+- **Axios** (`axios`) with a custom in-memory `AxiosAdapter` (`src/services/mockAdapter.ts`)
+- **Jest** & **React Native Testing Library** (`@testing-library/react-native`)
 
-```sh
-# Using npm
-npm start
+## Project Structure
 
-# OR using Yarn
-yarn start
+```text
+src/
+├── components/              # Shared reusable UI components (Button, Badge, PriceTag, SearchBar, etc.)
+├── features/
+│   ├── catalog/
+│   │   ├── components/      # CategoryCard, ProductCard, FilterBar
+│   │   ├── data/            # 10 grocery categories + 200 realistic products
+│   │   ├── screens/         # HomeScreen, ProductListingScreen, ProductDetailsScreen
+│   │   ├── services/        # catalogApi.ts (Axios endpoints)
+│   │   └── store/           # catalogSlice.ts (paginated thunks & filters)
+│   ├── cart/
+│   │   ├── components/      # CartItemRow, CartSummaryCard
+│   │   ├── screens/         # CartScreen
+│   │   ├── services/        # cartApi.ts (promo & checkout)
+│   │   └── store/           # cartSlice.ts (cart totals & checkout)
+│   └── profile/
+│       ├── components/      # AddressCard, OrderHistoryCard
+│       ├── data/            # mockUser.ts
+│       ├── screens/         # ProfileScreen
+│       ├── services/        # profileApi.ts
+│       └── store/           # profileSlice.ts
+├── navigation/              # RootNavigator, TabNavigator, and route types
+├── screens/                 # Screen barrel exports
+├── services/                # Axios instance (apiClient), endpoints, and mockAdapter
+├── store/                   # Redux store configuration & typed hooks
+├── types/                   # Shared TypeScript definitions
+└── utils/                   # Currency, pagination, formatting, validation, and theme tokens
 ```
 
-## Step 2: Build and run your app
+## Setup & Installation
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Prerequisites
 
-### Android
+- Node.js `>= 22.11.0`
+- Xcode & CocoaPods (for iOS)
+- Android Studio & Android SDK (for Android)
 
-```sh
-# Using npm
-npm run android
+### 1. Install JavaScript Dependencies
 
-# OR using Yarn
-yarn android
+```bash
+npm install
 ```
 
-### iOS
+### 2. Install iOS CocoaPods (macOS only)
 
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
-
-```sh
-npx react-native spm update
-```
-
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
-
-```sh
-npx react-native spm add --deintegrate
-```
-
-#### Using CocoaPods instead
-
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
-
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
-
-To switch an existing app from Swift Package Manager to CocoaPods, run:
-
-```sh
-npx react-native spm deinit
+```bash
+cd ios
 bundle install
-cd ios && bundle exec pod install
+bundle exec pod install
+cd ..
 ```
 
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### 3. Start Metro & Run the App
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Start Metro bundler:
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+npm start
+```
 
-## Step 3: Modify your app
+Run on iOS or Android in a separate terminal:
 
-Now that you have successfully run the app, let's make changes!
+```bash
+npm run ios
+# or
+npm run android
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Verification Commands
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+```bash
+npm run typecheck   # TypeScript check (tsc --noEmit)
+npm run lint        # ESLint check
+npm test            # Jest unit & screen integration tests
+```
